@@ -15,11 +15,11 @@ const app = express();
 const __dirname = path.resolve();
 
 connectDB();
-
+console.log(process.env.BASE_URL);
 // Middleware
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: [process.env.BASE_URL , "http://localhost:5173"],
     credentials: true,
 }));
 app.use(cookieParser());
